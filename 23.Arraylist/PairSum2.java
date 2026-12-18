@@ -19,8 +19,8 @@ public class PairSum2 {
             }
             if (list.get(lp) + list.get(rp) < target) {
                 lp = (lp + 1) % n;
-            } else {
                 rp = (n + rp - 1) % n;
+            } else {
             }
         }
         return false;
