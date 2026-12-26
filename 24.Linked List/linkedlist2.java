@@ -55,13 +55,16 @@ public class linkedlist2 {
         System.out.println("null");
     }
 
-
-    // add in the middle of linked list  
-    public void add(int idx , int data){
+    // add in the middle of linked list
+    public void add(int idx, int data) {
+        if (idx == 0) {
+            addFirst(data);
+            return;
+        }
         Node newNode = new Node(data);
         Node temp = head;
-        int i=0;
-        while(i < idx-1){
+        int i = 0;
+        while (i < idx - 1) {
             temp = temp.next;
             i++;
         }
@@ -77,9 +80,9 @@ public class linkedlist2 {
         ll.addLast(2);
         ll.printll();
         ll.addLast(10);
-        
+
         ll.printll();
-        ll.add(2,44);
+        ll.add(2, 44);
         ll.printll();
     }
 }
