@@ -49,7 +49,8 @@ public class SizeofLL {
         }
         System.out.println("null");
     }
-    // Add middle of linked list 
+
+    // Add middle of linked list
     public void add(int idx, int data) {
         if (idx == 0) {
             addFirst(data);
@@ -132,18 +133,40 @@ public class SizeofLL {
         return -1;
     }
 
+    // Search(Recursive)
+    public int helper(Node head, int key) {
+        if (head == null) {
+            return -1;
+        }
+        if (head.data == key) {
+            return 0;
+        }
+
+        int idx = helper(head.next, key);
+        if (idx == -1) {
+            return -1;
+        }
+        return idx + 1;
+    }
+
+    public int recSearch(int key) {
+        return helper(head, key);
+    }
+
     public static void main(String[] args) {
         SizeofLL ll = new SizeofLL();
         ll.addFirst(2);
         ll.addFirst(1);
         ll.addLast(4);
         ll.addLast(5);
-        ll.add(2,3);
+        ll.add(2, 3);
+        // ll.printll();
+        // ll.removeLast();
         ll.printll();
         System.out.println("Size of Linked list :- " + ll.sizeLL());
-        ll.removeLast();
-        ll.printll();
-        System.out.println(ll.searchLL(3));
-        System.out.println(ll.searchLL(10));
+        System.out.println("Key found at index :- " + ll.searchLL(5));
+        System.out.println("key found at index :- " + ll.searchLL(10));
+        System.out.println(ll.recSearch(3));
+        System.out.println(ll.recSearch(10));
     }
 }
