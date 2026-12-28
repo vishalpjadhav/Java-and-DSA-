@@ -164,9 +164,9 @@ public class SizeofLL {
         // ll.removeLast();
         ll.printll();
         System.out.println("Size of Linked list :- " + ll.sizeLL());
-        System.out.println("Key found at index :- " + ll.searchLL(5));
-        System.out.println("key found at index :- " + ll.searchLL(10));
-        System.out.println(ll.recSearch(3));
-        System.out.println(ll.recSearch(10));
+        System.out.println("Key found at index (Iterative) :- " + ll.searchLL(5));
+        System.out.println("key found at index (Iterative) :- " + ll.searchLL(10));
+        System.out.println("key found at index (Recursive) :- " + ll.recSearch(3));
+        System.out.println("key found at index (Recursive) :- " + ll.recSearch(10));
     }
 }
