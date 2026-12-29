@@ -153,6 +153,46 @@ public class SizeofLL {
         return helper(head, key);
     }
 
+    // Reverse a linked list
+    public void reverseLL() {
+        Node prev = null;
+        Node curr = tail = head;
+        Node next;
+
+        while (curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        head = prev;
+    }
+
+    // find and remove nth node from last
+    public void deleteNthFromEnd(int n) {
+        int sz = 0;
+        Node temp = head;
+        while (temp != null) {
+            temp = temp.next;
+            sz++;
+        }
+
+        if (n == sz) {
+            head = head.next;
+            return;
+        }
+
+        int i = 1;
+        int iToFind = sz - n;
+        Node prev = head;
+        while (i < iToFind) {
+            prev = prev.next;
+            i++;
+        }
+        prev.next = prev.next.next;
+        return;
+    }
+
     public static void main(String[] args) {
         SizeofLL ll = new SizeofLL();
         ll.addFirst(2);
@@ -163,10 +203,13 @@ public class SizeofLL {
         // ll.printll();
         // ll.removeLast();
         ll.printll();
-        System.out.println("Size of Linked list :- " + ll.sizeLL());
-        System.out.println("Key found at index (Iterative) :- " + ll.searchLL(5));
-        System.out.println("key found at index (Iterative) :- " + ll.searchLL(10));
-        System.out.println("key found at index (Recursive) :- " + ll.recSearch(3));
-        System.out.println("key found at index (Recursive) :- " + ll.recSearch(10));
+        // System.out.println("Size of Linked list :- " + ll.sizeLL());
+        // System.out.println("Key found at index (Iterative) :- " + ll.searchLL(5));
+        // System.out.println("key found at index (Iterative) :- " + ll.searchLL(10));
+        // System.out.println("key found at index (Recursive) :- " + ll.recSearch(3));
+        // System.out.println("key found at index (Recursive) :- " + ll.recSearch(10));
+        // ll.reverseLL();
+        ll.deleteNthFromEnd(3);
+        ll.printll();
     }
 }
