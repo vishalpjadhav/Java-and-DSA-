@@ -193,23 +193,69 @@ public class SizeofLL {
         return;
     }
 
+    // Check if linked list is palindrome or not
+
+    public Node findMidNode(Node head) {
+        Node slow = head;
+        Node fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+
+    public boolean checkPalindrome() {
+        if (head == null || head.next == null) {
+            return true;
+        }
+
+        Node mid = findMidNode(head);
+
+        Node curr = mid;
+        Node prev = null;
+        Node next;
+
+        while (curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        Node right = prev;
+        Node left = head;
+        while (right != null) {
+            if (left.data != right.data) {
+                return false;
+
+            }
+            right = right.next;
+            left = left.next;
+
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         SizeofLL ll = new SizeofLL();
-        ll.addFirst(2);
         ll.addFirst(1);
-        ll.addLast(4);
-        ll.addLast(5);
-        ll.add(2, 3);
+        ll.addFirst(2);
+        ll.addLast(1);
+        ll.addLast(2);
+        // ll.add(2, 3);
         // ll.printll();
         // ll.removeLast();
-        ll.printll();
+        // ll.printll();
         // System.out.println("Size of Linked list :- " + ll.sizeLL());
         // System.out.println("Key found at index (Iterative) :- " + ll.searchLL(5));
         // System.out.println("key found at index (Iterative) :- " + ll.searchLL(10));
         // System.out.println("key found at index (Recursive) :- " + ll.recSearch(3));
         // System.out.println("key found at index (Recursive) :- " + ll.recSearch(10));
         // ll.reverseLL();
-        ll.deleteNthFromEnd(3);
+        // ll.deleteNthFromEnd(3);
         ll.printll();
+        System.out.println(ll.checkPalindrome());
     }
 }
