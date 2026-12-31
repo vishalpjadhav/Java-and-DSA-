@@ -1,5 +1,5 @@
 public class SizeofLL {
-    public class Node {
+    public static class Node {
         int data;
         Node next;
 
@@ -238,12 +238,68 @@ public class SizeofLL {
         return true;
     }
 
+    // Detecting Cycle in Linked List
+    public boolean isCycle() {
+        Node slow = head;
+        Node fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Remove Cycle From linked List
+    public static void removeCycle() {
+        Node slow = head;
+        Node fast = head;
+        boolean cycle = false;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                cycle = true;
+                break;
+            }
+        }
+
+        if (cycle == false) {
+            return;
+        }
+
+        slow = head;
+        Node prev = null;
+        while (slow != fast) {
+            prev = fast;
+            slow = slow.next;
+            fast = fast.next;
+        }
+        prev.next = null;
+    }
+
     public static void main(String[] args) {
         SizeofLL ll = new SizeofLL();
-        ll.addFirst(1);
-        ll.addFirst(2);
-        ll.addLast(1);
-        ll.addLast(2);
+        // ll.addFirst(1);
+        // ll.addFirst(2);
+        // ll.addLast(1);
+        // ll.addLast(2);
+
+        head = new Node(1);
+        Node temp = new Node(2);
+        head.next = temp;
+        head.next.next = new Node(2);
+        head.next.next.next = temp;
+        // ll.printll();
+        System.out.println(ll.isCycle());
+        removeCycle();
+        ll.printll();
+        System.out.println(ll.isCycle());
+
         // ll.add(2, 3);
         // ll.printll();
         // ll.removeLast();
@@ -255,7 +311,7 @@ public class SizeofLL {
         // System.out.println("key found at index (Recursive) :- " + ll.recSearch(10));
         // ll.reverseLL();
         // ll.deleteNthFromEnd(3);
-        ll.printll();
-        System.out.println(ll.checkPalindrome());
+        // ll.printll();
+        // System.out.println(ll.checkPalindrome());
     }
 }
