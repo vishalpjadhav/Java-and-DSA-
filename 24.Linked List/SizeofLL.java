@@ -271,7 +271,7 @@ public class SizeofLL {
         if (cycle == false) {
             return;
         }
-
+        // Find starting point of cycle
         slow = head;
         Node prev = null;
         while (slow != fast) {
@@ -279,7 +279,17 @@ public class SizeofLL {
             slow = slow.next;
             fast = fast.next;
         }
+        // Handle cycle starting at head
+        if (prev == null) {
+            prev = fast;
+
+            while (prev.next != slow) {
+                prev = prev.next;
+            }
+        }
+        // Remove Cycle
         prev.next = null;
+        tail = prev;
     }
 
     public static void main(String[] args) {
@@ -290,10 +300,11 @@ public class SizeofLL {
         // ll.addLast(2);
 
         head = new Node(1);
-        Node temp = new Node(2);
-        head.next = temp;
-        head.next.next = new Node(2);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        Node temp = new Node(4);
         head.next.next.next = temp;
+        temp.next = head.next.next;
         // ll.printll();
         System.out.println(ll.isCycle());
         removeCycle();
