@@ -292,24 +292,88 @@ public class SizeofLL {
         tail = prev;
     }
 
+    // Merge Sort 
+    // Find mid for merge Sort 
+    private Node getNode(Node head) {
+        Node slow = head;
+        Node fast = head.next;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+
+    // Merge
+    private Node merge(Node head1, Node head2) {
+        Node mergedLL = new Node(-1);
+        Node temp = mergedLL;
+
+        while (head1 != null && head2 != null) {
+            if (head1.data <= head2.data) {
+                temp.next = head1;
+                head1 = head1.next;
+                temp = temp.next;
+            } else {
+                temp.next = head2;
+                head2 = head2.next;
+                temp = temp.next;
+            }
+        }
+
+        while (head1 != null) {
+            temp.next = head1;
+            head1 = head1.next;
+            temp = temp.next;
+        }
+
+        while (head2 != null) {
+            temp.next = head2;
+            head2 = head2.next;
+            temp = temp.next;
+        }
+
+        return mergedLL.next;
+    }
+
+    // Merge sort on linked list
+    public Node mergeSort(Node head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        // find mid
+        Node mid = getNode(head);
+        // left and right MS
+        Node rightHead = mid.next;
+        mid.next = null;
+        Node newLeft = mergeSort(head);
+        Node newRight = mergeSort(rightHead);
+        // merge
+        return merge(newLeft, newRight);
+    }
+
     public static void main(String[] args) {
         SizeofLL ll = new SizeofLL();
-        // ll.addFirst(1);
-        // ll.addFirst(2);
-        // ll.addLast(1);
-        // ll.addLast(2);
-
-        head = new Node(1);
-        head.next = new Node(2);
-        head.next.next = new Node(3);
-        Node temp = new Node(4);
-        head.next.next.next = temp;
-        temp.next = head.next.next;
-        // ll.printll();
-        System.out.println(ll.isCycle());
-        removeCycle();
+        ll.addFirst(1);
+        ll.addFirst(2);
+        ll.addFirst(3);
+        ll.addFirst(4);
+        ll.addFirst(5);
+        // 5->4->3->2->1
+        // merge sort call
         ll.printll();
-        System.out.println(ll.isCycle());
+        ll.head = ll.mergeSort(ll.head);
+        ll.printll();
+
+        // head = new Node(1);
+        // head.next = new Node(2);
+        // head.next.next = new Node(3);
+        // head.next.next.next = new Node(4);
+        // head.next.next.next.next = new Node(4);
+        // System.out.println(ll.isCycle());
+        // removeCycle();
+        // ll.printll();
+        // System.out.println(ll.isCycle());
 
         // ll.add(2, 3);
         // ll.printll();
